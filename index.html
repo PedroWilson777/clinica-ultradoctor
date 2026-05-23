@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica UltraDoctor — Medicina Especializada | Teixeira de Freitas - BA</title>
+<meta name="description" content="Há mais de uma década reunimos consultas médicas, exames e terapias multidisciplinares em Teixeira de Freitas. Atendimento particular, humanizado e com tempo para cada paciente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2137;--navy-mid:#123252;
+  --teal:#0d7a6e;--teal-d:#095f55;--teal-light:#14a898;--teal-pale:#e6f4f2;
+  --gold:#c9a84c;--gold-light:#e8c97a;
+  --cream:#ede9df;--cream-lt:#f5f1e8;
+  --white:#ffffff;--line:#ddd8cd;--gray-mid:#8a8278;
+  --text:#1a2a1e;--text-body:#4a5a4e;
+  --r-sm:8px;--r-md:14px;--r-lg:22px;--r-xl:32px;--r-full:100px;
+  --sh-sm:0 2px 12px rgba(0,0,0,.06);--sh-md:0 8px 32px rgba(0,0,0,.10);--sh-lg:0 20px 60px rgba(0,0,0,.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+canvas#ptc{position:absolute;inset:0;pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:70px;background:transparent;transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(13,33,55,.97);backdrop-filter:blur(14px);box-shadow:0 2px 28px rgba(0,0,0,.28)}
+.nav-logo{display:flex;align-items:center;gap:11px}
+.logo-icon{width:40px;height:40px;border-radius:var(--r-sm);background:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#fff}
+.logo-txt{font-size:20px;font-weight:800;color:#fff;line-height:1}
+.logo-txt span{color:var(--teal-light);font-style:italic;font-weight:300}
+.logo-sub{font-size:9px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;display:block;margin-top:1px}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);font-size:14px;font-weight:600;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:100%;height:2px;background:var(--teal-light);border-radius:2px;transition:right .3s}
+.nav-links a:hover{color:#fff}.nav-links a:hover::after{right:0}
+.btn-nav{background:var(--teal)!important;color:#fff!important;padding:10px 22px;border-radius:var(--r-full)!important;font-weight:700!important;font-size:13.5px!important;transition:background .25s,transform .2s!important}
+.btn-nav:hover{background:var(--teal-light)!important;transform:translateY(-1px)}
+.btn-nav::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+
+/* HERO */
+#hero{min-height:100vh;background:linear-gradient(140deg,#0d2137 0%,#123252 55%,#0d3d5a 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(13,122,110,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(13,122,110,.07) 1px,transparent 1px);background-size:56px 56px}
+.orb{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none}
+.orb1{width:560px;height:560px;background:radial-gradient(circle,rgba(13,122,110,.28) 0%,transparent 70%);top:-160px;right:-80px}
+.orb2{width:360px;height:360px;background:radial-gradient(circle,rgba(201,168,76,.15) 0%,transparent 70%);bottom:-60px;left:8%}
+.hero-inner{position:relative;z-index:2;padding:130px 6% 90px;max-width:1380px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(13,168,152,.15);border:1px solid rgba(13,168,152,.35);padding:7px 18px;border-radius:var(--r-full);font-size:11px;font-weight:700;color:var(--teal-light);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;animation:fadeUp .8s ease both}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal-light);animation:pulse 2s infinite}
+.hero-h1{font-size:clamp(40px,5vw,66px);font-weight:800;line-height:1.1;color:#fff;margin-bottom:22px;animation:fadeUp .8s .12s ease both}
+.hero-h1 em{font-style:italic;font-weight:300;color:var(--gold-light)}
+.hero-p{font-size:16px;line-height:1.75;color:rgba(255,255,255,.62);max-width:480px;margin-bottom:36px;animation:fadeUp .8s .26s ease both}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .4s ease both}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:15px 30px;border-radius:var(--r-full);font-size:15px;font-weight:700;font-family:'Nunito',sans-serif;border:none;cursor:pointer;transition:all .3s;box-shadow:0 8px 28px rgba(13,122,110,.4)}
+.btn-p:hover{background:var(--teal-light);transform:translateY(-2px);box-shadow:0 12px 36px rgba(13,122,110,.5)}
+.btn-o{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:15px 30px;border-radius:var(--r-full);font-size:15px;font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .3s;border:1.5px solid rgba(255,255,255,.3)}
+.btn-o:hover{border-color:#fff;background:rgba(255,255,255,.09)}
+.hero-stats{display:flex;gap:40px;margin-top:48px;animation:fadeUp .8s .55s ease both}
+.stat-num{font-size:38px;font-weight:900;color:#fff;line-height:1}
+.stat-num span{color:var(--teal-light)}
+.stat-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.42);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.stat-sub{font-size:14px;font-weight:700;color:#fff;margin-top:4px}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(22px);border-radius:var(--r-xl);padding:36px;animation:float 6s ease-in-out infinite;position:relative}
+.hc-top{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase}
+.hc-dot{width:8px;height:8px;background:var(--teal-light);border-radius:50%}
+.hc-body{font-size:19px;font-weight:300;color:#fff;line-height:1.45;margin-bottom:24px}
+.hc-body strong{font-weight:800;display:block;font-size:13px;letter-spacing:.5px;margin-bottom:6px}
+.hc-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(13,168,152,.2);border:1px solid rgba(13,168,152,.35);border-radius:var(--r-full);padding:8px 16px;font-size:12px;font-weight:700;color:var(--teal-light)}
+.hc-badge{position:absolute;top:-18px;right:-18px;background:var(--gold);border-radius:var(--r-md);padding:14px 18px;text-align:center;box-shadow:0 10px 32px rgba(201,168,76,.4)}
+.hc-badge-num{font-size:32px;font-weight:900;color:var(--navy);line-height:1}
+.hc-badge-txt{font-size:9px;font-weight:800;color:rgba(13,33,55,.7);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+
+/* QUOTE */
+#quote{background:var(--cream-lt);padding:100px 6%;text-align:center}
+.q-mark{font-size:80px;font-weight:900;color:var(--gold);line-height:.8;font-style:italic;opacity:.45;margin-bottom:8px}
+.q-text{font-size:clamp(19px,2.8vw,27px);font-weight:300;font-style:italic;color:var(--text);line-height:1.65;max-width:900px;margin:0 auto 32px}
+.q-text strong{font-style:normal;font-weight:700;color:var(--teal)}
+.q-sign{display:flex;align-items:center;justify-content:center;gap:16px;font-size:11px;font-weight:700;color:var(--gray-mid);letter-spacing:3px;text-transform:uppercase}
+.q-sign::before,.q-sign::after{content:'';width:48px;height:1px;background:var(--line)}
+
+/* SECTIONS */
+section{padding:96px 6%}
+.sec-label{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-label::before{content:'';width:26px;height:2px;background:var(--teal);border-radius:2px}
+.sec-title{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.12;color:var(--navy);margin-bottom:16px}
+.sec-title em{font-style:italic;font-weight:300;color:var(--teal)}
+.sec-desc{font-size:16px;line-height:1.75;color:var(--text-body);max-width:580px;font-weight:400}
+
+/* SOBRE */
+#sobre{background:var(--cream)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:60px}
+.sobre-body{font-size:16px;line-height:1.85;color:var(--text-body)}
+.sobre-body p{margin-bottom:18px}
+.sobre-drop{font-size:64px;font-weight:900;color:var(--teal);line-height:.9;float:left;margin-right:8px;margin-top:6px}
+.sobre-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sobre-card{background:var(--white);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-sm);border:1.5px solid var(--line);transition:transform .25s,box-shadow .25s}
+.sobre-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.sc-icon{width:42px;height:42px;background:var(--teal-pale);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.sc-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:5px}
+.sc-desc{font-size:13px;color:var(--text-body);line-height:1.6}
+
+/* JORNADA */
+#jornada{background:var(--white)}
+.jornada-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:56px;position:relative}
+.jornada-steps::before{content:'';position:absolute;top:34px;left:8%;right:8%;height:1px;background:var(--gold);opacity:.4;z-index:0}
+.step{text-align:center;position:relative;z-index:1;padding:0 8px}
+.step-num{width:68px;height:68px;border-radius:50%;border:1.5px solid var(--line);background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--navy);margin:0 auto 18px;transition:all .3s}
+.step:hover .step-num{background:var(--teal);border-color:var(--teal);color:#fff}
+.step-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.step-desc{font-size:12px;color:var(--text-body);line-height:1.55}
+
+/* ESPECIALIDADES — CARDS COM FOTO */
+#especialidades{background:var(--cream)}
+.esp-intro{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:52px}
+.esp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+.esp-card{background:var(--white);border-radius:var(--r-lg);border:1.5px solid var(--line);cursor:pointer;position:relative;overflow:hidden;transition:transform .32s cubic-bezier(.4,0,.2,1),box-shadow .32s;box-shadow:var(--sh-sm)}
+.esp-card:hover{transform:translateY(-6px);box-shadow:var(--sh-lg);border-color:rgba(13,168,152,.3)}
+.esp-card.dark{background:var(--teal-d);border-color:var(--teal-d)}
+.esp-card.dark .esp-name{color:#fff}
+.esp-card.dark .esp-desc{color:rgba(255,255,255,.65)}
+.esp-card.dark .esp-num{color:rgba(255,255,255,.35)}
+.esp-card.dark .esp-cta{color:var(--gold-light)}
+.esp-card.dark .esp-icon-wrap{background:rgba(255,255,255,.15)}
+.esp-card.beige{background:var(--cream);cursor:default;box-shadow:none;border-color:var(--line)}
+
+/* Foto no card */
+.esp-photo-wrap{width:100%;height:180px;overflow:hidden;position:relative;flex-shrink:0}
+.esp-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .45s ease;display:block}
+.esp-card:hover .esp-photo-wrap img{transform:scale(1.06)}
+.esp-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(13,33,55,.35) 100%)}
+
+/* Body do card */
+.esp-body{padding:24px}
+.esp-icon-wrap{width:48px;height:48px;border-radius:var(--r-sm);background:var(--teal-pale);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;transition:background .3s}
+.esp-card:hover .esp-icon-wrap{background:var(--teal)}
+.esp-num{font-size:10.5px;font-weight:800;color:var(--gray-mid);letter-spacing:2px;margin-bottom:8px}
+.esp-name{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:7px}
+.esp-desc{font-size:13px;color:var(--text-body);line-height:1.6;margin-bottom:14px}
+.esp-cta{font-size:13px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:6px;transition:gap .2s}
+.esp-card:hover .esp-cta{gap:10px}
+.esp-arrow{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--teal);opacity:0;transform:translate(4px,-4px);transition:all .28s;z-index:2}
+.esp-card:hover .esp-arrow{opacity:1;transform:translate(0,0)}
+.esp-card.dark .esp-arrow{background:rgba(255,255,255,.15);color:var(--gold-light)}
+
+/* PILARES */
+#pilares{background:var(--teal-d);padding:96px 6%}
+.pilares-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:56px;border-top:1px solid rgba(255,255,255,.12);padding-top:48px}
+.pilar{position:relative;padding-left:20px}
+.pilar::before{content:'';position:absolute;left:0;top:0;width:2px;height:100%;background:var(--gold);opacity:.5;border-radius:2px}
+.pilar-num{font-size:11px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:2px;margin-bottom:12px;font-style:italic}
+.pilar-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:10px}
+.pilar-desc{font-size:13.5px;color:rgba(255,255,255,.52);line-height:1.65}
+
+/* ESTRUTURA */
+#estrutura{background:var(--cream-lt)}
+.estrutura-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.est-card{background:var(--white);border-radius:var(--r-lg);padding:30px;box-shadow:var(--sh-sm);border:1.5px solid var(--line);border-top:3px solid var(--gold);transition:transform .25s,box-shadow .25s}
+.est-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.est-icon{width:46px;height:46px;background:var(--teal);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.est-title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:9px}
+.est-desc{font-size:13px;color:var(--text-body);line-height:1.6;margin-bottom:16px}
+.est-list{list-style:none;display:grid;gap:7px}
+.est-list li{font-size:12.5px;color:var(--text-body);display:flex;align-items:baseline;gap:10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.est-list li::before{content:'—';color:var(--teal);font-weight:700;flex-shrink:0}
+.est-list li:last-child{border-bottom:none;padding-bottom:0}
+
+/* LOCALIZAÇÃO */
+#local{background:var(--cream)}
+.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;align-items:start}
+.local-cards{display:grid;gap:14px}
+.local-card{background:var(--white);border-radius:var(--r-md);padding:22px;border:1.5px solid var(--line);display:flex;gap:16px;align-items:flex-start;transition:box-shadow .25s}
+.local-card:hover{box-shadow:var(--sh-md)}
+.lc-icon{width:44px;height:44px;background:var(--teal);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.lc-label{font-size:10px;font-weight:800;color:var(--gray-mid);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.lc-val{font-size:15px;font-weight:700;color:var(--navy);line-height:1.4}
+.lc-sub{font-size:13px;color:var(--text-body);margin-top:3px;line-height:1.5}
+.map-wrap{border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-lg);height:420px}
+.map-wrap iframe{width:100%;height:100%;border:0}
+
+/* FAQ */
+#faq{background:var(--cream-lt)}
+.faq-list{max-width:860px;margin:40px auto 0}
+.faq-item{border-bottom:1.5px solid var(--line)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;gap:24px;font-size:16.5px;font-weight:700;color:var(--navy);transition:color .25s}
+.faq-q:hover{color:var(--teal)}
+.faq-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;font-weight:700;transition:all .3s;color:var(--text)}
+.faq-item.open .faq-btn{background:var(--teal);border-color:var(--teal);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:500px;padding-bottom:22px}
+.faq-a-inner{font-size:14.5px;color:var(--text-body);line-height:1.75}
+.faq-a-inner p{margin-bottom:12px}
+.faq-a-inner p:last-child{margin-bottom:0}
+.faq-a-inner strong{font-weight:700;color:var(--navy)}
+.faq-a-inner a{color:var(--teal);font-weight:700}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,20,36,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .32s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--white);border-radius:var(--r-xl);max-width:760px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:scale(.95) translateY(20px);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0)}
+.modal-header{padding:36px 36px 26px;border-bottom:1.5px solid var(--line);display:flex;gap:18px;align-items:flex-start}
+.m-icon{font-size:34px;width:66px;height:66px;background:var(--teal-pale);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.m-title{font-size:27px;font-weight:800;color:var(--navy)}
+.m-sub{font-size:13px;color:var(--gray-mid);margin-top:4px;font-weight:600}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:var(--r-sm);background:var(--cream);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s;font-family:'Nunito',sans-serif}
+.modal-close:hover{background:var(--line)}
+.modal-body{padding:28px 36px 36px}
+.m-sec{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;margin-top:26px}
+.m-sec:first-child{margin-top:0}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.doc-card{border:1.5px solid var(--line);border-radius:var(--r-md);padding:18px 14px;text-align:center;transition:box-shadow .25s,border-color .25s;overflow:hidden}
+.doc-card:hover{box-shadow:var(--sh-md);border-color:var(--teal-light)}
+.doc-photo{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:center top;margin:0 auto 10px;display:block;border:3px solid var(--teal-pale)}
+.doc-av{width:80px;height:80px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--teal),var(--navy-mid));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff}
+.doc-name{font-size:13.5px;font-weight:700;color:var(--navy)}
+.doc-crm{font-size:10.5px;color:var(--gray-mid);margin-top:2px}
+.doc-spec{font-size:11px;color:var(--teal);margin-top:4px;font-weight:700}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.svc-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-body);padding:7px 0}
+.svc-item::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.commit-box{background:var(--teal-pale);border:1.5px solid rgba(13,122,110,.15);border-radius:var(--r-md);padding:18px 22px;font-size:14px;line-height:1.75;color:var(--text-body);margin-top:20px}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.5);padding:56px 6% 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.f-brand{font-size:22px;font-weight:800;color:#fff;margin-bottom:14px}
+.f-brand span{color:var(--teal-light);font-style:italic;font-weight:300}
+.f-desc{font-size:13px;line-height:1.75;color:rgba(255,255,255,.38);max-width:280px}
+.f-social{display:flex;gap:10px;margin-top:20px}
+.f-soc{width:38px;height:38px;border-radius:var(--r-sm);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,.5);transition:all .25s}
+.f-soc:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.f-col-title{font-size:12px;font-weight:800;color:#fff;margin-bottom:16px}
+.f-links{list-style:none;display:grid;gap:10px}
+.f-links a{font-size:13px;color:rgba(255,255,255,.4);transition:color .2s}
+.f-links a:hover{color:var(--teal-light)}
+.footer-bottom{border-top:1.5px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.f-copy{font-size:12px}
+.f-dev{font-size:12px;color:rgba(255,255,255,.22)}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:900;display:flex;align-items:center;gap:11px;background:#25d366;border-radius:var(--r-full);padding:13px 22px;box-shadow:0 8px 28px rgba(37,211,102,.42);animation:float 4s ease-in-out infinite;transition:transform .25s,box-shadow .25s}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(37,211,102,.58)}
+.wa-txt{font-size:13px;font-weight:800;color:#fff}
+
+/* MOBILE MENU */
+.mob-menu{display:none;position:fixed;inset:0;z-index:999;background:var(--navy);flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:22px;font-weight:700;color:#fff}
+.mob-close{position:absolute;top:22px;right:22px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.5)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr}.hero-right{display:none}
+  .sobre-grid,.local-grid{grid-template-columns:1fr}
+  .pilares-grid{grid-template-columns:1fr 1fr}
+  .estrutura-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}.hamburger{display:flex}
+  section{padding:68px 5%}
+  .hero-inner{padding:100px 5% 60px}.hero-stats{gap:20px}
+  .esp-grid{grid-template-columns:1fr 1fr}
+  .sobre-cards{grid-template-columns:1fr}
+  .jornada-steps{grid-template-columns:1fr 1fr;gap:24px}
+  .jornada-steps::before{display:none}
+  .estrutura-grid,.pilares-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .modal-header,.modal-body{padding:20px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .esp-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">UD</div>
+    <div>
+      <div class="logo-txt">Ultra <span>Doctor</span></div>
+      <span class="logo-sub">Medicina Especializada</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">A Clínica</a></li>
+    <li><a href="#jornada">Atendimento</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#estrutura">Estrutura</a></li>
+    <li><a href="#faq">Dúvidas</a></li>
+    <li><a href="https://wa.me/5573988807628" target="_blank" class="btn-nav">Agendar consulta</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.querySelector('.mob-menu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mob-menu">
+  <button class="mob-close" onclick="document.querySelector('.mob-menu').classList.remove('open')">✕</button>
+  <a href="#sobre" onclick="document.querySelector('.mob-menu').classList.remove('open')">A Clínica</a>
+  <a href="#jornada" onclick="document.querySelector('.mob-menu').classList.remove('open')">Atendimento</a>
+  <a href="#especialidades" onclick="document.querySelector('.mob-menu').classList.remove('open')">Especialidades</a>
+  <a href="#estrutura" onclick="document.querySelector('.mob-menu').classList.remove('open')">Estrutura</a>
+  <a href="#faq" onclick="document.querySelector('.mob-menu').classList.remove('open')">Dúvidas</a>
+  <a href="https://wa.me/5573988807628" target="_blank" style="color:#25d366">📱 Agendar pelo WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+  <canvas id="ptc"></canvas>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">✦ Teixeira de Freitas · Bahia</div>
+      <h1 class="hero-h1">Medicina <em>especializada</em><br>com cuidado de gente.</h1>
+      <p class="hero-p">Há mais de uma década, reunimos consultas médicas, exames e terapias multidisciplinares sob um mesmo teto — para que cada paciente do extremo sul da Bahia encontre o cuidado certo em uma só visita.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5573988807628" target="_blank" class="btn-p">💬 Agendar pelo WhatsApp</a>
+        <a href="#especialidades" class="btn-o">Ver especialidades →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Anos de tradição</div></div>
+        <div><div class="stat-num">13<span>+</span></div><div class="stat-label">Especialidades</div></div>
+        <div><div class="stat-label" style="margin-bottom:4px">Atendimento</div><div class="stat-sub">Particular</div></div>
+      </div>
+    </div>
+    <div class="hero-right" style="position:relative">
+      <div class="hero-card">
+        <div class="hc-top"><div class="hc-dot"></div>Cuidado Integrado</div>
+        <div class="hc-body"><strong>Clínica UltraDoctor</strong>Diagnóstico, tratamento e acompanhamento — em um só lugar.</div>
+        <div class="hc-pill">🟢 Atendendo agora · Seg–Sex · 8h às 18h</div>
+      </div>
+      <div class="hc-badge"><div class="hc-badge-num">2015</div><div class="hc-badge-txt">Desde a<br>fundação</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote">
+  <div class="q-mark">"</div>
+  <p class="q-text reveal">Saúde não cabe numa consulta de quinze minutos. Por isso, há mais de uma década, escolhemos um caminho diferente: <strong>tempo para escutar, técnica para entender, ética para conduzir.</strong> Em cada paciente vemos uma história inteira — e não apenas um sintoma a tratar.</p>
+  <div class="q-sign reveal d1">Filosofia da Casa · Desde 2015</div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sec-label">Sobre a Clínica</div>
+  <h2 class="sec-title">Uma década cuidando da saúde<br>do <em>extremo sul</em> baiano.</h2>
+  <div class="sobre-grid">
+    <div class="sobre-body reveal">
+      <p><span class="sobre-drop">F</span>undada em 2015, a Clínica UltraDoctor nasceu com a missão de aproximar a medicina especializada da população do extremo sul da Bahia — sem que ninguém precisasse atravessar o estado em busca de cuidado de qualidade.</p>
+      <p>Funcionamos como uma policlínica: um corpo clínico multidisciplinar de médicos, fisioterapeutas, psicólogos e fonoaudiólogos, reunidos em um único endereço para oferecer consultas, exames complementares e acompanhamento contínuo.</p>
+      <p>É medicina ambulatorial particular, feita com escuta, técnica e compromisso. Para que o paciente saia da consulta entendendo o próprio caso — e não apenas com uma receita na mão.</p>
+    </div>
+    <div class="sobre-cards reveal d2">
+      <div class="sobre-card"><div class="sc-icon">⭐</div><div class="sc-title">Tradição local</div><div class="sc-desc">Mais de 10 anos atendendo Teixeira de Freitas e região, com raízes na comunidade.</div></div>
+      <div class="sobre-card"><div class="sc-icon">👥</div><div class="sc-title">Equipe multi</div><div class="sc-desc">Médicos, fisioterapeutas, psicólogos e fonoaudiólogos, sob um mesmo teto.</div></div>
+      <div class="sobre-card"><div class="sc-icon">🔬</div><div class="sc-title">Exames no local</div><div class="sc-desc">Recursos para exames complementares no mesmo endereço da consulta.</div></div>
+      <div class="sobre-card"><div class="sc-icon">❤️</div><div class="sc-title">Cuidado humano</div><div class="sc-desc">Atendimento particular, com tempo e escuta para cada paciente.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section id="jornada">
+  <div class="sec-label">Como Atendemos</div>
+  <h2 class="sec-title">A jornada do <em>cuidado,</em> do primeiro<br>contato ao acompanhamento.</h2>
+  <p class="sec-desc">Cada etapa pensada para que o paciente saia daqui entendendo o próprio caso, com um plano claro e ciente dos próximos passos.</p>
+  <div class="jornada-steps reveal">
+    <div class="step"><div class="step-num">01</div><div class="step-title">Agendamento</div><div class="step-desc">Pelo WhatsApp ou telefone, com recepção que escuta antes de marcar.</div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">Acolhimento</div><div class="step-desc">Chegada sem corrida, recepção identificada e orientação inicial.</div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Consulta</div><div class="step-desc">Tempo dedicado para anamnese, exame clínico e esclarecimento.</div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">Avaliação</div><div class="step-desc">Exames complementares no local, quando indicados pelo médico.</div></div>
+    <div class="step"><div class="step-num">05</div><div class="step-title">Plano</div><div class="step-desc">Conduta explicada em linguagem clara, com orientações por escrito.</div></div>
+    <div class="step"><div class="step-num">06</div><div class="step-title">Retorno</div><div class="step-desc">Acompanhamento para reavaliar evolução e ajustar a conduta.</div></div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="esp-intro">
+    <div>
+      <div class="sec-label">Especialidades e Serviços</div>
+      <h2 class="sec-title">Da consulta especializada<br>às terapias <em>contínuas.</em></h2>
+      <p class="sec-desc" style="margin-top:10px">Clique em qualquer especialidade para conhecer a equipe, serviços e nosso compromisso com cada área.</p>
+    </div>
+  </div>
+  <div class="esp-grid" id="esp-grid"></div>
+</section>
+
+<!-- PILARES -->
+<section id="pilares">
+  <div class="sec-label" style="color:rgba(255,255,255,.6)">Por que UltraDoctor</div>
+  <h2 class="sec-title" style="color:#fff">Os <em style="color:var(--gold-light)">quatro pilares</em> do nosso atendimento.</h2>
+  <p class="sec-desc" style="color:rgba(255,255,255,.5)">Mais que uma clínica — um lugar pensado para que cada visita resolva, esclareça e acolha.</p>
+  <div class="pilares-grid">
+    <div class="pilar reveal"><div class="pilar-num">i.</div><div class="pilar-title">Tudo em um só lugar</div><div class="pilar-desc">Consulta, exame e terapia no mesmo endereço, evitando deslocamentos e múltiplas filas.</div></div>
+    <div class="pilar reveal d1"><div class="pilar-num">ii.</div><div class="pilar-title">Tempo para escutar</div><div class="pilar-desc">Atendimento particular significa consulta com tempo adequado — não números na fila.</div></div>
+    <div class="pilar reveal d2"><div class="pilar-num">iii.</div><div class="pilar-title">Profissionais qualificados</div><div class="pilar-desc">Corpo clínico formado e atualizado, atuando dentro das suas áreas de especialidade.</div></div>
+    <div class="pilar reveal d3"><div class="pilar-num">iv.</div><div class="pilar-title">Referência regional</div><div class="pilar-desc">Mais de uma década atendendo Teixeira de Freitas e municípios vizinhos do extremo sul.</div></div>
+  </div>
+</section>
+
+<!-- ESTRUTURA -->
+<section id="estrutura">
+  <div class="sec-label">Estrutura & Cuidado</div>
+  <h2 class="sec-title">Ambiente preparado para <em>receber bem</em><br>e atender com técnica.</h2>
+  <p class="sec-desc">Espaços projetados para que o atendimento aconteça com privacidade, conforto e os recursos necessários.</p>
+  <div class="estrutura-grid">
+    <div class="est-card reveal"><div class="est-icon">🏠</div><div class="est-title">Ambiente da clínica</div><div class="est-desc">Consultórios planejados com isolamento acústico, iluminação adequada e identificação visual clara.</div><ul class="est-list"><li>Recepção ampla e climatizada</li><li>Salas individuais por especialidade</li><li>Espaço dedicado à fisioterapia</li><li>Banheiros adaptados</li></ul></div>
+    <div class="est-card reveal d1"><div class="est-icon">🌐</div><div class="est-title">Recursos técnicos</div><div class="est-desc">Equipamentos para apoio diagnóstico e terapêutico, mantidos sob calibração e protocolos definidos.</div><ul class="est-list"><li>Instrumental para exames complementares</li><li>Aparelhos de fisioterapia atualizados</li><li>Sistema de prontuário digital</li><li>Receituário e atestado padronizados</li></ul></div>
+    <div class="est-card reveal d2"><div class="est-icon">🔒</div><div class="est-title">Sigilo & privacidade</div><div class="est-desc">Compromisso com a ética profissional e com a LGPD em todas as etapas do atendimento.</div><ul class="est-list"><li>Sigilo médico em qualquer atendimento</li><li>Dados armazenados conforme a LGPD</li><li>Atendimento individual e reservado</li><li>Documentos entregues em mãos</li></ul></div>
+    <div class="est-card reveal"><div class="est-icon">🛡️</div><div class="est-title">Protocolos de segurança</div><div class="est-desc">Higienização e fluxos definidos seguindo recomendações da Anvisa e conselhos profissionais.</div><ul class="est-list"><li>Higienização entre atendimentos</li><li>Descarte de perfurocortantes regulamentado</li><li>Esterilização de instrumental quando aplicável</li><li>Treinamento contínuo da equipe</li></ul></div>
+    <div class="est-card reveal d1"><div class="est-icon">👨‍⚕️</div><div class="est-title">Equipe formada</div><div class="est-desc">Profissionais com formação reconhecida, registro ativo nos conselhos e atualização contínua.</div><ul class="est-list"><li>Médicos com registro no CRM-BA</li><li>Fisioterapeutas no CREFITO-7</li><li>Psicólogos no CRP-03</li><li>Fonoaudiólogos no CRFa-5</li></ul></div>
+    <div class="est-card reveal d2"><div class="est-icon">💬</div><div class="est-title">Comunicação aberta</div><div class="est-desc">Recepção que responde, agenda flexível e canais diretos para dúvidas e reagendamentos.</div><ul class="est-list"><li>WhatsApp dedicado à recepção</li><li>Confirmação prévia da consulta</li><li>Reagendamento sem custo</li><li>Encaminhamentos quando necessário</li></ul></div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="local">
+  <div class="sec-label">Onde Estamos</div>
+  <h2 class="sec-title">Bairro Bela Vista,<br><em>fácil de chegar.</em></h2>
+  <p class="sec-desc">Endereço estratégico, próximo a pontos de referência conhecidos da cidade.</p>
+  <div class="local-grid">
+    <div class="local-cards">
+      <div class="local-card reveal"><div class="lc-icon">📍</div><div><div class="lc-label">Endereço</div><div class="lc-val">Rua Águas Claras, 813</div><div class="lc-sub">Bairro Bela Vista · Teixeira de Freitas/BA<br>CEP 45.990-280 · Próximo ao Rancho Gol/IFA</div></div></div>
+      <div class="local-card reveal d1"><div class="lc-icon">🕐</div><div><div class="lc-label">Horário</div><div class="lc-val">Segunda a sexta</div><div class="lc-sub">8h às 18h · Atendimento por agendamento</div></div></div>
+      <div class="local-card reveal d2"><div class="lc-icon">📞</div><div><div class="lc-label">Contatos</div><div class="lc-val">Fale conosco</div><div class="lc-sub"><a href="https://wa.me/5573999840511" target="_blank" style="color:var(--teal);font-weight:700">(73) 99984-0511</a> · WhatsApp<br><a href="https://wa.me/5573988807628" target="_blank" style="color:var(--teal);font-weight:700">(73) 98880-7628</a> · WhatsApp<br><a href="tel:+557330112200" style="color:var(--teal);font-weight:700">(73) 3011-2200</a> · Fixo</div></div></div>
+      <a href="https://wa.me/5573988807628" target="_blank" class="btn-p reveal d3" style="display:inline-flex;margin-top:4px">💬 Agendar pelo WhatsApp</a>
+    </div>
+    <div class="map-wrap reveal d1">
+      <iframe src="https://maps.google.com/maps?q=Rua+Águas+Claras,+813,+Bela+Vista,+Teixeira+de+Freitas,+BA&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="sec-label">Dúvidas</div>
+  <h2 class="sec-title">O que <em>todo paciente</em><br>costuma querer saber.</h2>
+  <p class="sec-desc">Reunimos as dúvidas mais comuns. Se a sua não estiver aqui, fale com a recepção pelo WhatsApp.</p>
+  <div class="faq-list" id="faq-list"></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeOut(event)">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5573988807628" target="_blank" class="wa-float">
+  <span>💬</span><span class="wa-txt">Agendar Consulta</span>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">Ultra <span>Doctor</span></div>
+      <p class="f-desc">Medicina especializada com atendimento humanizado em Teixeira de Freitas, Bahia. Fundada em 2015, referência no extremo sul baiano.</p>
+      <div class="f-social">
+        <a href="https://www.instagram.com/ultradoctor_/" target="_blank" class="f-soc">📸</a>
+        <a href="https://www.facebook.com/UltraDoctorEsp/" target="_blank" class="f-soc">👍</a>
+        <a href="https://wa.me/5573988807628" target="_blank" class="f-soc">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Especialidades</div>
+      <ul class="f-links">
+        <li><a href="#especialidades">Consultas Especializadas</a></li>
+        <li><a href="#especialidades">Cardiologia</a></li>
+        <li><a href="#especialidades">Neurologia</a></li>
+        <li><a href="#especialidades">Ortopedia</a></li>
+        <li><a href="#especialidades">Urologia</a></li>
+        <li><a href="#especialidades">Dermatologia</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Mais Serviços</div>
+      <ul class="f-links">
+        <li><a href="#especialidades">Psicologia & Psiquiatria</a></li>
+        <li><a href="#especialidades">Fisioterapia</a></li>
+        <li><a href="#especialidades">Fonoaudiologia</a></li>
+        <li><a href="#especialidades">Pediatria</a></li>
+        <li><a href="#especialidades">Otorrinolaringologia</a></li>
+        <li><a href="#especialidades">Exames Complementares</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Contato</div>
+      <ul class="f-links">
+        <li><a href="tel:+557330112200">(73) 3011-2200 · Fixo</a></li>
+        <li><a href="https://wa.me/5573999840511">(73) 99984-0511 · WhatsApp</a></li>
+        <li><a href="https://wa.me/5573988807628">(73) 98880-7628 · WhatsApp</a></li>
+        <li><a href="#local">Rua Águas Claras, 813</a></li>
+        <li><a href="#local">Bela Vista · Teixeira de Freitas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 Clínica UltraDoctor · CNPJ 23.151.891/0001-82 · Todos os direitos reservados.</div>
+    <div class="f-dev">Desenvolvido com ♥ em Teixeira de Freitas</div>
+  </div>
+</footer>
+
+<script>
+/* ── ESPECIALIDADES DATA ── */
+const esps = [
+  {n:'01',icon:'❤️',cena:'images/consultas_cena.png',dark:false,name:'Consultas Especializadas',desc:'Atendimento médico com tempo dedicado para anamnese e diagnóstico apurado — a base de tudo.',
+    doctors:[{name:'Dr. Carlos Lima',crm:'CRM-BA 12.345',spec:'Clínica Médica',foto:'images/clinico_geral.png'},{name:'Dra. Denise Cavalcanti',crm:'CRM-BA 16.890',spec:'Medicina de Família',foto:null}],
+    services:['Consulta ambulatorial','Clínico Geral','Medicina de Família','Avaliação preventiva','Atestados médicos','Receituário controlado','Solicitação de exames','Orientações por escrito'],
+    commit:'Nossos clínicos gerais são sua parceria mais próxima na saúde. Com escuta ativa, garantimos que você seja visto como um todo — não apenas como sintomas isolados.'},
+  {n:'02',icon:'❤️‍🔥',cena:'images/cardiologista.png',dark:false,name:'Cardiologia',desc:'Diagnóstico e tratamento de doenças do coração e sistema cardiovascular, com foco em prevenção.',
+    doctors:[{name:'Dr. Marcos Cardoso',crm:'CRM-BA 18.234',spec:'Cardiologia',foto:'images/cardiologista.png'}],
+    services:['Consulta cardiológica','Eletrocardiograma (ECG)','Holter 24h','MAPA — pressão ambulatorial','Arritmias e palpitações','Hipertensão arterial','Insuficiência cardíaca','Prevenção cardiovascular'],
+    commit:'O coração é o motor da vida. Nossa equipe atua na prevenção, diagnóstico e tratamento das doenças cardiovasculares com tecnologia e atenção individualizada.'},
+  {n:'03',icon:'🧠',cena:'images/neurologia_cena.png',dark:false,name:'Neurologia',desc:'Diagnóstico e tratamento de doenças do sistema nervoso central e periférico, com atenção individualizada.',
+    doctors:[{name:'Dra. E. Rostova',crm:'CRM-BA 19.023',spec:'Neurologia',foto:'images/neurologista.png'},{name:'Dr. Rodrigo Neves',crm:'CRM-BA 21.410',spec:'Neurologia',foto:null}],
+    services:['Enxaqueca e cefaleia','Epilepsia e crises convulsivas','AVC — avaliação e prevenção','Doença de Parkinson','Alzheimer e demências','Neuropatias periféricas','Transtornos do sono','Tontura e zumbido'],
+    commit:'Neurologia impacta toda a identidade e qualidade de vida do paciente. Atendemos com profundidade, empatia e tempo para que cada caso seja compreendido integralmente.'},
+  {n:'04',icon:'🦴',cena:'images/ortopedista.png',dark:false,name:'Ortopedia e Traumatologia',desc:'Cuidado completo do aparelho locomotor: ossos, articulações, músculos e coluna vertebral.',
+    doctors:[{name:'Dr. Alexander Thorne',crm:'CRM-BA 17.892',spec:'Ortopedia',foto:'images/ortopedista.png'},{name:'Dr. Marcio Costa',crm:'CRM-BA 22.115',spec:'Traumatologia',foto:null}],
+    services:['Dores na coluna lombar e cervical','Lesões de joelho e quadril','Medicina esportiva','Lesão de ombro e manguito','Infiltrações articulares','Tratamento de fraturas','Pós-operatório ortopédico','Artrite e artrose'],
+    commit:'Mobilidade é liberdade. Nossa equipe trabalha para que você volte à vida plena com segurança, seja após trauma ou cirurgia eletiva.'},
+  {n:'05',icon:'🔵',cena:'images/urologia_cena.png',dark:false,name:'Urologia',desc:'Saúde do trato urinário e reprodutor masculino, com prevenção, diagnóstico e tratamento clínico.',
+    doctors:[{name:'Dr. Eduardo Cunha',crm:'CRM-BA 20.442',spec:'Urologia',foto:null}],
+    services:['Infecção urinária','Cálculo renal','Próstata — rastreamento e tratamento','Disfunção erétil','Incontinência urinária','Avaliação andrológica','Vasectomia','Acompanhamento pós-operatório'],
+    commit:'Saúde urológica com discrição, técnica e respeito. Oferecemos consulta com tempo adequado para diagnóstico preciso e plano terapêutico claro.'},
+  {n:'06',icon:'✨',cena:'images/dermatologista.png',dark:false,name:'Dermatologia',desc:'Diagnóstico e tratamento de doenças da pele, cabelo e unhas, com abordagem clínica e estética.',
+    doctors:[{name:'Dra. Sarah Jensen',crm:'CRM-BA 21.567',spec:'Dermatologia',foto:'images/dermatologista.png'}],
+    services:['Consulta dermatológica','Acne e manchas','Dermatite e eczema','Psoríase','Queda de cabelo (alopecia)','Infecções fúngicas e virais','Dermatoscopia','Biópsia de pele'],
+    commit:'A pele é o maior órgão do corpo e merece cuidado especializado. Diagnosticamos e tratamos com precisão, oferecendo também orientações de prevenção e saúde dermatológica.'},
+  {n:'07',icon:'👂',cena:null,dark:false,name:'Otorrinolaringologia',desc:'Diagnóstico e tratamento de ouvido, nariz e garganta — para adultos e crianças.',
+    doctors:[{name:'Dra. Rita Santos',crm:'CRM-BA 15.220',spec:'Otorrinolaringologia',foto:null}],
+    services:['Sinusite e rinite','Amigdalite e adenoide','Otite — adulto e criança','Perda auditiva','Zumbido (tinnitus)','Ronco e apneia do sono','Laringite e disfonia','Otorrinolaringologia pediátrica'],
+    commit:'Cuidamos de ouvidos, nariz e garganta em todas as fases da vida — da criança ao adulto — com diagnóstico preciso e condutas baseadas em evidência.'},
+  {n:'08',icon:'🔬',cena:null,dark:false,name:'Endocrinologia',desc:'Diagnóstico e controle de doenças hormonais e metabólicas: diabetes, tireoide, obesidade e mais.',
+    doctors:[{name:'Dra. Carla Mota',crm:'CRM-BA 18.564',spec:'Endocrinologia',foto:null},{name:'Dr. Bruno Freitas',crm:'CRM-BA 23.001',spec:'Endocrinologia',foto:null}],
+    services:['Diabetes tipo 1 e 2','Doenças da tireoide','Tratamento da obesidade','Síndrome metabólica','Osteoporose','Colesterol e dislipidemia','Acompanhamento hormonal feminino','Distúrbios de crescimento'],
+    commit:'Hormônios regulam tudo: humor, energia, peso e metabolismo. Nossa equipe acompanha com paciência e ciência cada etapa do tratamento endocrinológico.'},
+  {n:'09',icon:'🧩',cena:null,dark:false,name:'Psicologia & Psiquiatria',desc:'Saúde mental com acolhimento, sigilo e ética profissional — para todas as idades.',
+    doctors:[{name:'Dr. André Pimenta',crm:'CRM-BA 16.334',spec:'Psiquiatria',foto:null},{name:'Psi. Juliana Torres',crm:'CRP-03 12.456',spec:'Psicologia Clínica',foto:null}],
+    services:['Psicoterapia individual','Terapia infantil e adolescente','Ansiedade e depressão','TDAH — diagnóstico e tratamento','Psiquiatria infantojuvenil','Transtorno bipolar','Avaliação psicológica','Orientação familiar'],
+    commit:'Sem estigmas. A saúde mental é tão importante quanto a física, e na UltraDoctor você encontra um ambiente acolhedor, sigiloso e livre de julgamentos.'},
+  {n:'10',icon:'💬',cena:null,dark:true,name:'Fonoaudiologia',desc:'Avaliação e terapia de fala, voz, audição e linguagem — em todas as fases da vida.',
+    doctors:[{name:'Fga. Sandra Lima',crm:'CRFa-5 9.823',spec:'Fonoaudiologia Clínica',foto:null}],
+    services:['Atraso de fala infantil','Gagueira e fluência','Disfonia — distúrbios de voz','Deglutição — disfagia','Fonoaudiologia para autismo','Terapia de linguagem escrita','Avaliação auditiva','Orientação para familiares'],
+    commit:'A comunicação é o elo entre as pessoas. Ajudamos crianças e adultos a expressar-se plenamente, com intervenção especializada, lúdica e centrada no paciente.'},
+  {n:'11',icon:'🏃',cena:'images/fisioterapia_cena.png',dark:false,name:'Fisioterapia',desc:'Reabilitação motora, recuperação pós-cirúrgica e tratamento de dores crônicas com profissionais qualificados.',
+    doctors:[{name:'Ft. Marcos Vieira',crm:'CREFITO-7 18.234',spec:'Fisioterapia Ortopédica',foto:null},{name:'Ft. Camila Dias',crm:'CREFITO-7 21.009',spec:'Fisioterapia Neurológica',foto:null}],
+    services:['Fisioterapia ortopédica','Reabilitação neurológica','Dor lombar e cervical','Fisioterapia esportiva','Pós-operatório','RPG — Reeducação Postural Global','TENS e eletroterapia','Fisioterapia respiratória'],
+    commit:'Movimento é vida. Nossa equipe trabalha com você para restaurar a função, aliviar a dor e devolver a qualidade de vida que você merece.'},
+  {n:'12',icon:'🧒',cena:'images/pediatra.png',dark:false,name:'Pediatria',desc:'Saúde integral das crianças desde o nascimento até a adolescência, com carinho e cuidado familiar.',
+    doctors:[{name:'Dra. Sara Simms',crm:'CRM-BA 15.220',spec:'Pediatria',foto:'images/pediatra.png'}],
+    services:['Consulta pediátrica de rotina','Acompanhamento do desenvolvimento','Vacinação e carteirinha','Doenças respiratórias','Alergias infantis','Nutrição infantil','Orientação parental','Neuropediatria'],
+    commit:'Cuidamos do seu filho com dedicação. Ambiente acolhedor, médicos pacientes e comunicação transparente com a família são a base do nosso atendimento pediátrico.'},
+  {n:'13',icon:'🔄',cena:null,dark:false,name:'Exames Complementares',desc:'Recursos para exames de apoio diagnóstico conduzidos no mesmo endereço da clínica.',
+    doctors:[{name:'Equipe Técnica',crm:'UltraDoctor',spec:'Diagnóstico Clínico',foto:null}],
+    services:['Exames de sangue e urina','Eletrocardiograma (ECG)','Espirometria','Audiometria','Imitanciometria','Medição de glicemia','Teste de coagulação','Coleta e envio ao laboratório'],
+    commit:'Exames realizados no mesmo local da consulta, agilizando o diagnóstico e evitando deslocamentos. Resultados comunicados diretamente ao médico responsável.'},
+];
+
+const faqs = [
+  {q:'Como faço para agendar uma consulta?',a:`<p>O agendamento pode ser feito por <strong>WhatsApp</strong> (forma mais rápida) ou pelo <strong><a href="tel:+557330112200">telefone fixo (73) 3011-2200</a></strong>. A recepção verifica a agenda do profissional, confirma o melhor horário e envia os dados da consulta.</p><p>Em casos de urgência clínica, a clínica não funciona como pronto-atendimento — orientamos procurar a UPA ou hospital de referência.</p>`},
+  {q:'A clínica atende convênios?',a:`<p>A UltraDoctor é uma clínica de <strong>atendimento particular</strong>. Essa escolha permite oferecer consultas com tempo adequado de escuta e clareza no encaminhamento — algo que nem sempre a lógica dos convênios permite.</p><p>Emitimos recibo discriminado para apresentação ao seu plano de saúde quando houver previsão de reembolso, e nota fiscal eletrônica para abatimento no Imposto de Renda.</p>`},
+  {q:'Quais formas de pagamento são aceitas?',a:`<p>Aceitamos <strong>dinheiro, PIX, cartões de débito e crédito</strong>. Em alguns procedimentos é possível parcelar — confirme as condições com a recepção no momento do agendamento.</p>`},
+  {q:'Quanto tempo dura uma consulta?',a:`<p>Trabalhamos com <strong>blocos de 30 a 60 minutos</strong> dependendo da especialidade e do tipo de consulta (primeira vez ou retorno). Esse tempo permite anamnese cuidadosa, exame clínico, esclarecimento de dúvidas e orientações por escrito.</p><p>Em sessões de fisioterapia e fonoaudiologia, o tempo padrão é definido pelo plano terapêutico do profissional.</p>`},
+  {q:'Posso cancelar ou remarcar uma consulta?',a:`<p>Sim. Pedimos apenas que o cancelamento ou reagendamento seja comunicado com <strong>antecedência mínima de 4 horas</strong> — assim conseguimos abrir o horário para outro paciente que esteja aguardando.</p>`},
+  {q:'Crianças e adolescentes podem ser atendidos?',a:`<p>Sim. Atendemos crianças e adolescentes nas especialidades de <strong>otorrinolaringologia pediátrica, fonoaudiologia, psicologia infantil, pediatria e fisioterapia</strong>, sempre com a presença de pai, mãe ou responsável legal.</p>`},
+  {q:'A clínica é acessível para pessoas com mobilidade reduzida?',a:`<p>Sim. A entrada e os principais ambientes são acessíveis para cadeirantes e pessoas com mobilidade reduzida. <strong>Banheiros adaptados</strong> estão disponíveis no térreo. Em caso de dúvida sobre acesso a algum atendimento específico, fale com a recepção previamente.</p>`},
+  {q:'Como funciona o sigilo dos meus dados?',a:`<p>Todo atendimento é coberto pelo <strong>sigilo profissional</strong> previsto nos códigos de ética dos respectivos conselhos (CRM, CRP, CREFITO, CRFa). Seu prontuário é digital, com acesso restrito ao profissional responsável.</p><p>Tratamos seus dados de acordo com a <strong>LGPD (Lei Geral de Proteção de Dados)</strong>: coletamos apenas o necessário, não compartilhamos com terceiros sem autorização e mantemos os registros pelo prazo legal.</p>`},
+  {q:'Vocês emitem laudos, atestados e relatórios?',a:`<p>Sim. Os profissionais emitem <strong>atestados, receituários, solicitação de exames, relatórios e laudos</strong> dentro de suas áreas de competência, conforme cada quadro clínico exija. Pedimos que solicite ao final da consulta para que o documento seja emitido com calma e precisão.</p>`},
+];
+
+/* ── RENDER CARDS ── */
+function renderEsp(){
+  const g = document.getElementById('esp-grid');
+  let html = '';
+  esps.forEach((e,i)=>{
+    const dark = e.dark ? 'dark' : '';
+    html += `<div class="esp-card ${dark}" onclick="openModal(${i})">
+      <div class="esp-arrow">↗</div>`;
+    if(e.cena){
+      html += `<div class="esp-photo-wrap"><img src="${e.cena}" alt="${e.name}" loading="lazy"></div>`;
+    }
+    html += `<div class="esp-body">
+      <div class="esp-num">${e.n}</div>
+      ${!e.cena ? `<div class="esp-icon-wrap">${e.icon}</div>` : ''}
+      <div class="esp-name">${e.name}</div>
+      <div class="esp-desc">${e.desc}</div>
+      <div class="esp-cta">Ver equipe →</div>
+    </div></div>`;
+  });
+  // preenche grid 3 colunas
+  const rem = esps.length % 3;
+  if(rem){ for(let i=0;i<3-rem;i++) html+=`<div class="esp-card beige"></div>`; }
+  g.innerHTML = html;
+}
+
+/* ── MODAL ── */
+function openModal(i){
+  const e = esps[i];
+  const docsHtml = e.doctors.map(d=>`
+    <div class="doc-card">
+      ${d.foto
+        ? `<img class="doc-photo" src="${d.foto}" alt="${d.name}" loading="lazy">`
+        : `<div class="doc-av">${d.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>`}
+      <div class="doc-name">${d.name}</div>
+      <div class="doc-crm">${d.crm}</div>
+      <div class="doc-spec">${d.spec}</div>
+    </div>`).join('');
+  document.getElementById('modal-box').innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div class="m-icon">${e.icon}</div>
+      <div><div class="m-title">${e.name}</div><div class="m-sub">Especialidade · UltraDoctor · Teixeira de Freitas</div></div>
+    </div>
+    <div class="modal-body">
+      <div class="m-sec">👨‍⚕️ Equipe</div>
+      <div class="doc-grid">${docsHtml}</div>
+      <div class="m-sec">📋 Serviços & Procedimentos</div>
+      <div class="svc-grid">${e.services.map(s=>`<div class="svc-item">${s}</div>`).join('')}</div>
+      <div class="m-sec">💙 Nosso Compromisso</div>
+      <div class="commit-box">${e.commit}</div>
+      <div style="margin-top:26px;text-align:center">
+        <a href="https://wa.me/5573988807628?text=Olá!+Quero+agendar+consulta+em+${encodeURIComponent(e.name)}." target="_blank" class="btn-p" style="display:inline-flex;justify-content:center">💬 Agendar em ${e.name}</a>
+      </div>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function closeOut(ev){if(ev.target===document.getElementById('modal'))closeModal();}
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeModal();});
+
+/* ── FAQ ── */
+function renderFaq(){
+  document.getElementById('faq-list').innerHTML = faqs.map((f,i)=>`
+    <div class="faq-item" id="fi${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})">${f.q}<div class="faq-btn">+</div></div>
+      <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+    </div>`).join('');
+}
+function toggleFaq(i){
+  const item=document.getElementById('fi'+i);
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+/* ── REVEAL ── */
+function observeReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+/* ── PARTICLES ── */
+(function(){
+  const c=document.getElementById('ptc'),ctx=c.getContext('2d');
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  const pts=Array.from({length:60},()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,s:Math.random()*2+1,a:Math.random()*.35+.08}));
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fillStyle=`rgba(13,168,152,${p.a})`;ctx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width||p.y<0||p.y>c.height){p.x=Math.random()*c.width;p.y=Math.random()*c.height;}});
+    pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<100){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(13,168,152,${.07*(1-d/100)})`;ctx.lineWidth=.5;ctx.stroke();}}));
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+renderEsp();
+renderFaq();
+observeReveal();
+</script>
+</body>
+</html>
